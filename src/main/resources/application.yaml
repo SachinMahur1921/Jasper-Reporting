@@ -1,0 +1,19 @@
+spring:
+     datasource:
+          url: jdbc:postgresql://localhost:5432/moneedb
+          username: aiq_dba
+          password: devpg123
+          driver-class-name: org.postgresql.Driver
+          hikari:
+               maximum-pool-size: 10
+               minimum-idle: 5
+               idle-timeout: 30000
+               max-lifetime: 1800000
+               pool-name: HikariCP
+     jpa:
+          hibernate:
+               ddl-auto: update
+          show-sql: true
+          properties:
+               hibernate:
+                    format_sql: true

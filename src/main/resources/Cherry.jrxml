@@ -1,0 +1,80 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport  name="InvoiceReport" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="da98bdc1-e7df-4b12-942a-766691660c7e">
+	<parameter name="status" class="java.lang.String"/>
+	<parameter name="minAmount" class="java.math.BigDecimal"/>
+	<field name="id" class="java.lang.Long"/>
+	<field name="invoiceNumber" class="java.lang.String"/>
+	<field name="amount" class="java.math.BigDecimal"/>
+	<field name="status" class="java.lang.String"/>
+	<field name="createdDate" class="java.time.LocalDate"/>
+	<field name="dueDate" class="java.time.LocalDate"/>
+	<field name="customerId" class="java.lang.Long"/>
+	<variable name="totalAmount" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{amount}]]></expression>
+	</variable>
+	<variable name="recordCount" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{invoiceNumber}]]></expression>
+	</variable>
+	<title height="80">
+		<element kind="rectangle" uuid="f476500c-a348-42e9-aa84-24e47351572d" x="0" y="0" width="555" height="80" backcolor="#003366"/>
+		<element kind="staticText" uuid="84cae297-7c2c-4e81-9891-dc156705f403" x="20" y="15" width="515" height="40" forecolor="#FFFFFF" fontSize="28.0" bold="true">
+			<text><![CDATA[INVOICE REPORT]]></text>
+		</element>
+		<element kind="textField" uuid="2be9668c-071c-4820-af19-2427f18104eb" x="20" y="55" width="515" height="20" forecolor="#FFFFFF" fontSize="12.0">
+			<expression><![CDATA["Generated: " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new java.util.Date())]]></expression>
+		</element>
+	</title>
+	<pageHeader height="10"/>
+	<columnHeader height="35" splitType="Stretch">
+		<element kind="rectangle" uuid="64c645d3-f795-4037-98fe-b045dc7f0fa9" x="0" y="0" width="555" height="35" backcolor="#E8F0F8"/>
+		<element kind="staticText" uuid="533ab66c-47d1-4270-8159-a985becb14b6" x="10" y="10" width="80" height="15" fontSize="11.0" bold="true">
+			<text><![CDATA[Invoice #]]></text>
+		</element>
+		<element kind="staticText" uuid="d847c3bb-03b2-4d76-82a5-0cf3ea02f3a6" x="100" y="10" width="100" height="15" fontSize="11.0" bold="true">
+			<text><![CDATA[Amount]]></text>
+		</element>
+		<element kind="staticText" uuid="91f40ef3-ac4d-43ff-949a-70aff8da350a" x="220" y="10" width="80" height="15" fontSize="11.0" bold="true">
+			<text><![CDATA[Status]]></text>
+		</element>
+		<element kind="staticText" uuid="e0c9ad1c-5a0f-43e7-8f47-0edcea4b751d" x="320" y="10" width="100" height="15" fontSize="11.0" bold="true">
+			<text><![CDATA[Created Date]]></text>
+		</element>
+		<element kind="staticText" uuid="1fe481a6-f0dd-47d4-84bc-00330ea690e3" x="440" y="10" width="100" height="15" fontSize="11.0" bold="true">
+			<text><![CDATA[Due Date]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="25" splitType="Stretch">
+			<element kind="textField" uuid="5f8a7b3a-3d47-4a95-92cd-d5ddf36d3df5" x="10" y="5" width="80" height="15" fontSize="10.0">
+				<expression><![CDATA[$F{invoiceNumber}]]></expression>
+			</element>
+			<element kind="textField" uuid="601bcd6c-479d-4b26-847b-00528b4fb4be" x="100" y="5" width="100" height="15" fontSize="10.0" pattern="###0.00">
+				<expression><![CDATA[$F{amount}]]></expression>
+			</element>
+			<element kind="textField" uuid="7b1ecbe6-6959-405d-a68a-b26b6c12d76e" x="220" y="5" width="80" height="15" fontSize="10.0">
+				<expression><![CDATA[$F{status}]]></expression>
+			</element>
+			<element kind="textField" uuid="57ab297f-3989-4e50-a7be-c83ea2f76780" x="320" y="5" width="100" height="15" fontSize="10.0" pattern="yyyy-MM-dd">
+				<expression><![CDATA[$F{createdDate}]]></expression>
+			</element>
+			<element kind="textField" uuid="4b7f8609-059c-462d-9c78-7b98d09b47a6" x="440" y="5" width="100" height="15" fontSize="10.0" pattern="yyyy-MM-dd">
+				<expression><![CDATA[$F{dueDate}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<summary height="60">
+		<element kind="rectangle" uuid="1710cfa5-ee38-49ab-97e0-dff2f0c04afb" x="0" y="0" width="555" height="60" backcolor="#E8F0F8"/>
+		<element kind="staticText" uuid="5222f0ff-d65f-4a81-b373-7a90a100d229" x="20" y="10" width="150" height="15" fontSize="12.0" bold="true">
+			<text><![CDATA[Total Records:]]></text>
+		</element>
+		<element kind="textField" uuid="a32e5cb3-1df7-4b94-b179-1b3d3728a7a2" x="180" y="10" width="100" height="15" fontSize="12.0" bold="true">
+			<expression><![CDATA[$V{recordCount}]]></expression>
+		</element>
+		<element kind="staticText" uuid="36fd5e37-5ba0-420b-9908-6c212030db05" x="20" y="30" width="150" height="15" fontSize="12.0" bold="true">
+			<text><![CDATA[Total Amount:]]></text>
+		</element>
+		<element kind="textField" uuid="e0b42d79-816d-4516-b23f-4133a1673424" x="180" y="30" width="100" height="15" fontSize="12.0" pattern="###0.00" bold="true" italic="true">
+			<expression><![CDATA[$V{totalAmount}]]></expression>
+		</element>
+	</summary>
+</jasperReport>
